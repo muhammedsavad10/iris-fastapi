@@ -84,7 +84,10 @@ jobs:
 
         sm_client = boto3.client("sagemaker", region_name=region)
 
-        model_name = endpoint_name + "-model"
+        import time
+
+        model_name = endpoint_name + "-model-" + str(int(time.time()))
+
 
         # Create model
         sm_client.create_model(
@@ -96,7 +99,8 @@ jobs:
         )
 
         # Create endpoint config
-        config_name = endpoint_name + "-config"
+        config_name = endpoint_name + "-config-" + str(int(time.time()))
+
 
         sm_client.create_endpoint_config(
             EndpointConfigName=config_name,
