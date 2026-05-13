@@ -108,7 +108,7 @@ jobs:
                 {
                     "VariantName": "AllTraffic",
                     "ModelName": model_name,
-                    "InstanceType": "ml.t2.medium",
+                    "InstanceType": "ml.m5.large",
                     "InitialInstanceCount": 1,
                 }
             ],
